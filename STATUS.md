@@ -6,7 +6,7 @@ The table distinguishes available tools and results from projects in development
 
 | Family | Shipped | Active | Planned |
 |---|---:|---:|---:|
-| Hardware agent tooling | 18 | 0 | 0 |
+| Hardware agent tooling | 18 | 2 | 0 |
 | ML systems | 0 | 3 | 2 |
 | Silicon designs | 1 | 2 | 1 |
 | Verification experiments | 0 | 1 | 0 |
@@ -28,6 +28,8 @@ The table distinguishes available tools and results from projects in development
 | [mcp-formal](https://github.com/zesun33/mcp-formal) | MCP server | `./scripts/verify.sh` | Maintain regression coverage and distribution consistency |
 | [mcp-fpga](https://github.com/zesun33/mcp-fpga) | MCP server | `./scripts/verify.sh` | Maintain regression coverage and distribution consistency |
 | [mcp-spice](https://github.com/zesun33/mcp-spice) | MCP server | `./scripts/verify.sh` | Maintain regression coverage and distribution consistency |
+| [mcp-gem5](https://github.com/zesun33/mcp-gem5) | MCP server | `npm test` | Extend live regression coverage across independently prepared Podman hosts |
+| [mcp-cacti](https://github.com/zesun33/mcp-cacti) | MCP server | `npm test` | Extend live regression coverage across independently prepared Podman hosts |
 | [hw-agent-scaffold](https://github.com/zesun33/hw-agent-scaffold) | Project generator | `./scripts/verify.sh` | Maintain regression coverage and distribution consistency |
 | [gh-actions-for-hw](https://github.com/zesun33/gh-actions-for-hw) | CI automation | `python3 -B openroad-pnr/test_run.py Flow.test_timing Flow.test_invalid_inputs Flow.test_stale_or_failed_outputs` | Maintain regression coverage and distribution consistency |
 | [kernel-forge](https://github.com/zesun33/kernel-forge) | Profiling CLI | `./scripts/verify.sh` | Expand measured kernel cases and GPU reference coverage |

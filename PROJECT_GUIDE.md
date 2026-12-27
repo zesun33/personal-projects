@@ -20,6 +20,8 @@ Generated from `projects.json`; project README introductions use the same metada
 - [mcp-formal](#mcp-formal)
 - [mcp-fpga](#mcp-fpga)
 - [mcp-spice](#mcp-spice)
+- [mcp-gem5](#mcp-gem5)
+- [mcp-cacti](#mcp-cacti)
 - [hw-agent-scaffold](#hw-agent-scaffold)
 - [gh-actions-for-hw](#gh-actions-for-hw)
 - [kernel-forge](#kernel-forge)
@@ -62,11 +64,11 @@ Run open-source hardware tools in shared Docker or Podman images.
 
 **What to expect:** A containerized simulator and tool-version output; image downloads and builds may be substantial.
 
-**Current scope:** Four EDA image definitions and smoke fixtures. Tool availability depends on the selected image and tag.
+**Current scope:** Four registry images and two local Podman builds for gem5 and CACTI. Each has a smoke test.
 
 **Start here:** [Image Quickstart](https://github.com/zesun33/eda-docker-images/blob/main/README.md#quickstart).
 
-**Related projects:** [eda-devcontainer](https://github.com/zesun33/eda-devcontainer), [gh-actions-for-hw](https://github.com/zesun33/gh-actions-for-hw), [mcp-verilog](https://github.com/zesun33/mcp-verilog).
+**Related projects:** [eda-devcontainer](https://github.com/zesun33/eda-devcontainer), [gh-actions-for-hw](https://github.com/zesun33/gh-actions-for-hw), [mcp-verilog](https://github.com/zesun33/mcp-verilog), [mcp-gem5](https://github.com/zesun33/mcp-gem5), [mcp-cacti](https://github.com/zesun33/mcp-cacti).
 
 ## eda-devcontainer
 
@@ -259,6 +261,38 @@ Run ngspice circuit netlists and retrieve measurement results through an MCP ser
 **Start here:** [Runtime requirements and configuration](https://github.com/zesun33/mcp-spice/blob/main/README.md#execution-runtime).
 
 **Related projects:** [eda-docker-images](https://github.com/zesun33/eda-docker-images), [hw-agent-scaffold](https://github.com/zesun33/hw-agent-scaffold).
+
+## mcp-gem5
+
+Compare RV32 cache behavior and timing through a gem5 MCP server.
+
+**Who it is for:** Hardware developers using a local MCP client or Studio’s Processor Lab.
+
+**First task:** Configure the local MCP server and its gem5 image using the README.
+
+**What to expect:** Compare measured cycles and data misses for direct-mapped and two-way caches.
+
+**Current scope:** Source-only MCP server for the supported RV32 comparison workload.
+
+**Start here:** [Local gem5 server setup](https://github.com/zesun33/mcp-gem5/blob/main/README.md#setup).
+
+**Related projects:** [mcp-cacti](https://github.com/zesun33/mcp-cacti), [eda-docker-images](https://github.com/zesun33/eda-docker-images).
+
+## mcp-cacti
+
+Estimate 45 nm scratch SRAM characteristics through a CACTI MCP server.
+
+**Who it is for:** Hardware developers using a local MCP client or Studio’s Processor Lab.
+
+**First task:** Configure the local MCP server and its CACTI image using the README.
+
+**What to expect:** Read and write energy estimates for the scratch SRAM model.
+
+**Current scope:** Source-only MCP server for the fixed 45 nm SRAM configuration.
+
+**Start here:** [Local CACTI server setup](https://github.com/zesun33/mcp-cacti/blob/main/README.md#setup).
+
+**Related projects:** [mcp-gem5](https://github.com/zesun33/mcp-gem5), [eda-docker-images](https://github.com/zesun33/eda-docker-images).
 
 ## hw-agent-scaffold
 

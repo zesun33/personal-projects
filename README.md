@@ -95,6 +95,8 @@ Full EDA/GPU tests have runtime prerequisites. The RTL-review backend fix and pu
 | [mcp-formal](https://github.com/zesun33/mcp-formal) | Check assertions and run bounded or inductive RTL proofs through an MCP server | MCP server | [npm](https://www.npmjs.com/package/@zesun33/mcp-formal) |
 | [mcp-fpga](https://github.com/zesun33/mcp-fpga) | Synthesize and route FPGA designs and prepare bitstreams through an MCP server | MCP server | [npm](https://www.npmjs.com/package/@zesun33/mcp-fpga) |
 | [mcp-spice](https://github.com/zesun33/mcp-spice) | Run ngspice circuit netlists and retrieve measurement results through an MCP server | MCP server | [npm](https://www.npmjs.com/package/@zesun33/mcp-spice) |
+| [mcp-gem5](https://github.com/zesun33/mcp-gem5) | Compare RV32 cache behavior and timing through a gem5 MCP server | MCP server | Source files (no npm package) |
+| [mcp-cacti](https://github.com/zesun33/mcp-cacti) | Estimate 45 nm scratch SRAM characteristics through a CACTI MCP server | MCP server | Source files (no npm package) |
 | [hw-agent-scaffold](https://github.com/zesun33/hw-agent-scaffold) | Create a starter RTL project and configuration for nine hardware MCP servers | Project generator | [npm](https://www.npmjs.com/package/@zesun33/create-hw-agent) |
 | [gh-actions-for-hw](https://github.com/zesun33/gh-actions-for-hw) | Run hardware checks through reusable GitHub Actions | CI automation | GitHub source |
 | [kernel-forge](https://github.com/zesun33/kernel-forge) | Generate CUDA kernel templates and inspect correctness, timing, and modeled Roofline limits | Profiling CLI | GitHub source |

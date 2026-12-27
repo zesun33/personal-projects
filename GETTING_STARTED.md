@@ -11,7 +11,8 @@ Start with **Python 3.12 and Node.js 22** for the full hardware workflow. The ve
 | Catalog, reference models and offline ASIC audits | Python 3.9+ | Git for checkout and synchronization |
 | Kernel Forge measurement replay | Python 3.9+ | A GPU and CUDA are needed only for new hardware measurements |
 | Hardware verification package | Python 3.11+ | The coverage dependency requires 3.11. The container provides Python 3.12. |
-| MCP servers and client | Node.js 20+ with npm | For live runs, use the EDA images or the documented local tools |
+| Published MCP servers and client | Node.js 20+ with npm | For live runs, use the EDA images or the documented local tools |
+| gem5 and CACTI MCP servers | Node.js 22+ with npm | Use Linux and [local rootless Podman builds](https://github.com/zesun33/eda-docker-images/blob/main/ARCHITECTURE.md) for live runs |
 | Agentic ASIC live workflow | Python 3.9+ and Node.js 20+ | Podman and built sibling MCP servers. SKY130 runs also need a PDK. |
 
 Check only the tools needed for your first task. For example, you can run the GCD model with Python alone. With uv and nvm installed, these commands select the recommended versions from the portfolio directory.
@@ -61,7 +62,7 @@ Open the generated MCP configuration in a compatible client to use the nine serv
 | Runtime | Provides the EDA executables inside containers | [eda-docker-images](https://github.com/zesun33/eda-docker-images) |
 | Editor environment | Opens your code with the runtime and editor tooling | [eda-devcontainer](https://github.com/zesun33/eda-devcontainer) |
 | Agent guidance | Supplies engineering review/test rubrics | [hw-agent-skills](https://github.com/zesun33/hw-agent-skills) |
-| MCP servers | Expose individual EDA operations to a client | [Nine servers in the project guide](PROJECT_GUIDE.md#mcp-verilog) |
+| MCP servers | Expose individual EDA operations to a client | [Nine npm servers](PROJECT_GUIDE.md#mcp-verilog) plus [gem5](PROJECT_GUIDE.md#mcp-gem5) and [CACTI](PROJECT_GUIDE.md#mcp-cacti) from source |
 | Starter project | Creates files and a server configuration | [hw-agent-scaffold](https://github.com/zesun33/hw-agent-scaffold) |
 | Orchestration | Coordinates several EDA stages and collects results | [agentic-asic](https://github.com/zesun33/agentic-asic) |
 | CI | Runs selected checks on GitHub | [gh-actions-for-hw](https://github.com/zesun33/gh-actions-for-hw) |

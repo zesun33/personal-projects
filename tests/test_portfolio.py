@@ -74,8 +74,30 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid'):
             load_catalog(self.root)
 
-    def test_private_mcp_checkouts_are_in_workspaces_and_skip_sync(self):
+    def test_architecture_servers_are_public_source_only(self):
         data = load_catalog(self.root)
+        files = outputs(self.root)
+        for name in ('mcp-gem5', 'mcp-cacti'):
+            project = next(p for p in data['projects'] if p['path'] == name)
+            url = 'https://github.com/zesun33/' + name
+            self.assertEqual(project['github'], url)
+            self.assertEqual(project['visibility'], 'public')
+            self.assertFalse(project['npm_published'])
+            for page in ('README.md', 'PROJECT_GUIDE.md', 'STATUS.md'):
+                self.assertIn(url, files[page])
+
+    def make_local_fixtures(self):
+        data = load_catalog(self.root)
+        for project in data['projects']:
+            if project['path'] in ('mcp-gem5', 'mcp-cacti'):
+                project.update(local_only=True, github=None, visibility='private')
+        (self.root / 'projects.json').write_text(json.dumps(data))
+        for file, content in outputs(self.root).items():
+            (self.root / file).write_text(content)
+        return load_catalog(self.root)
+
+    def test_private_mcp_checkouts_are_in_workspaces_and_skip_sync(self):
+        data = self.make_local_fixtures()
         files = outputs(self.root)
         for name in ('mcp-gem5', 'mcp-cacti'):
             project = next(p for p in data['projects'] if p['path'] == name)
@@ -93,6 +115,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertNotIn(name, files[page])
 
     def test_local_checkout_requires_its_own_git_when_present(self):
+        self.make_local_fixtures()
         name = 'mcp-gem5'
         errors, notes = check(self.root)
         self.assertFalse(any(e.startswith(name) for e in errors))

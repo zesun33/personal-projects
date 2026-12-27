@@ -56,13 +56,15 @@
         "audience": "Hardware developers who need consistent EDA tools locally or in CI.",
         "first_task": "Pull the Verilog image and run the counter fixture using the Quickstart.",
         "outcome": "A containerized simulator and tool-version output; image downloads and builds may be substantial.",
-        "scope": "Four EDA image definitions and smoke fixtures. Tool availability depends on the selected image and tag.",
+        "scope": "Four registry images and two local Podman builds for gem5 and CACTI. Each has a smoke test.",
         "start_file": "README.md#quickstart",
         "start_label": "Image Quickstart",
         "related": [
           "eda-devcontainer",
           "gh-actions-for-hw",
-          "mcp-verilog"
+          "mcp-verilog",
+          "mcp-gem5",
+          "mcp-cacti"
         ]
       }
     },
@@ -455,14 +457,13 @@
       "family": "hw-agent",
       "kind": "mcp",
       "status": "active",
-      "github": null,
-      "local_only": true,
-      "visibility": "private",
+      "github": "https://github.com/zesun33/mcp-gem5",
+      "visibility": "public",
       "verification": "available",
       "npm_package": "@zesun33/mcp-gem5",
       "npm_published": false,
       "description": "Compare RV32 cache behavior and timing through a gem5 MCP server",
-      "next_milestone": "Verify the local Engine study against the pinned Podman image",
+      "next_milestone": "Extend live regression coverage across independently prepared Podman hosts",
       "verify_steps": [
         [
           "npm",
@@ -472,11 +473,11 @@
       "requires_gpu": false,
       "requirements": "Node.js 22 or later and npm for contract tests. Running gem5 requires a prepared Podman image.",
       "guide": {
-        "audience": "Hardware developers running a saved Studio processor study.",
+        "audience": "Hardware developers using a local MCP client or Studio’s Processor Lab.",
         "first_task": "Configure the local MCP server and its gem5 image using the README.",
-        "outcome": "Gem5 cache comparison and timing evidence for the RV32 program.",
-        "scope": "Private local MCP server for the supported RV32 comparison workload.",
-        "start_file": "README.md",
+        "outcome": "Compare measured cycles and data misses for direct-mapped and two-way caches.",
+        "scope": "Source-only MCP server for the supported RV32 comparison workload.",
+        "start_file": "README.md#setup",
         "start_label": "Local gem5 server setup",
         "related": [
           "mcp-cacti",
@@ -489,14 +490,13 @@
       "family": "hw-agent",
       "kind": "mcp",
       "status": "active",
-      "github": null,
-      "local_only": true,
-      "visibility": "private",
+      "github": "https://github.com/zesun33/mcp-cacti",
+      "visibility": "public",
       "verification": "available",
       "npm_package": "@zesun33/mcp-cacti",
       "npm_published": false,
       "description": "Estimate 45 nm scratch SRAM characteristics through a CACTI MCP server",
-      "next_milestone": "Verify the local Engine study against the pinned Podman image",
+      "next_milestone": "Extend live regression coverage across independently prepared Podman hosts",
       "verify_steps": [
         [
           "npm",
@@ -506,11 +506,11 @@
       "requires_gpu": false,
       "requirements": "Node.js 22 or later and npm for contract tests. Running CACTI requires a prepared Podman image.",
       "guide": {
-        "audience": "Hardware developers running a saved Studio processor study.",
+        "audience": "Hardware developers using a local MCP client or Studio’s Processor Lab.",
         "first_task": "Configure the local MCP server and its CACTI image using the README.",
         "outcome": "Read and write energy estimates for the scratch SRAM model.",
-        "scope": "Private local MCP server for the fixed 45 nm SRAM configuration.",
-        "start_file": "README.md",
+        "scope": "Source-only MCP server for the fixed 45 nm SRAM configuration.",
+        "start_file": "README.md#setup",
         "start_label": "Local CACTI server setup",
         "related": [
           "mcp-gem5",

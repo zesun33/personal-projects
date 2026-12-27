@@ -22,6 +22,8 @@ class Verification(unittest.TestCase):
             data["projects"] = [p for p in data["projects"] if p["path"] in keep]
             data["profiles"] = {}
             for project in data["projects"]:
+                if project["path"] != "mcp-verilog":
+                    project.update(local_only=True, github=None, visibility="private")
                 project["guide"]["related"] = []
                 project["verify_steps"] = [[sys.executable, "-V"]]
             (root / "projects.json").write_text(json.dumps(data))

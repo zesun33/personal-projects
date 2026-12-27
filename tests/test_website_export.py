@@ -15,6 +15,8 @@ from export_website import document
 class WebsiteExportTests(unittest.TestCase):
     def test_export_covers_catalog_and_preserves_scope(self):
         catalog = load_catalog()
+        catalog['projects'].append(dict(catalog['projects'][-1], path='private-fixture',
+                                        local_only=True, visibility='private', github=None))
         private = [p['path'] for p in catalog['projects'] if p.get('local_only')]
         catalog['projects'][0]['guide']['related'].extend(private)
         exported_text = document(catalog)
