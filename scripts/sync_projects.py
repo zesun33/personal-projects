@@ -15,6 +15,8 @@ def git(args, cwd):
 
 def sync(project, root=ROOT, pull=False, clone_missing=False, dry_run=False):
     path = root / project['path']
+    if project.get('local_only'):
+        return 'LOCAL ONLY (sync skipped)'
     url = project['github']
     if not url:
         return 'META (updated with parent catalog)'

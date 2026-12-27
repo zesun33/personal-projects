@@ -451,6 +451,74 @@
       }
     },
     {
+      "path": "mcp-gem5",
+      "family": "hw-agent",
+      "kind": "mcp",
+      "status": "active",
+      "github": null,
+      "local_only": true,
+      "visibility": "private",
+      "verification": "available",
+      "npm_package": "@zesun33/mcp-gem5",
+      "npm_published": false,
+      "description": "Compare RV32 cache behavior and timing through a gem5 MCP server",
+      "next_milestone": "Verify the local Engine study against the pinned Podman image",
+      "verify_steps": [
+        [
+          "npm",
+          "test"
+        ]
+      ],
+      "requires_gpu": false,
+      "requirements": "Node.js 22 or later and npm for contract tests. Running gem5 requires a prepared Podman image.",
+      "guide": {
+        "audience": "Hardware developers running a saved Studio processor study.",
+        "first_task": "Configure the local MCP server and its gem5 image using the README.",
+        "outcome": "Gem5 cache comparison and timing evidence for the RV32 program.",
+        "scope": "Private local MCP server for the supported RV32 comparison workload.",
+        "start_file": "README.md",
+        "start_label": "Local gem5 server setup",
+        "related": [
+          "mcp-cacti",
+          "eda-docker-images"
+        ]
+      }
+    },
+    {
+      "path": "mcp-cacti",
+      "family": "hw-agent",
+      "kind": "mcp",
+      "status": "active",
+      "github": null,
+      "local_only": true,
+      "visibility": "private",
+      "verification": "available",
+      "npm_package": "@zesun33/mcp-cacti",
+      "npm_published": false,
+      "description": "Estimate 45 nm scratch SRAM characteristics through a CACTI MCP server",
+      "next_milestone": "Verify the local Engine study against the pinned Podman image",
+      "verify_steps": [
+        [
+          "npm",
+          "test"
+        ]
+      ],
+      "requires_gpu": false,
+      "requirements": "Node.js 22 or later and npm for contract tests. Running CACTI requires a prepared Podman image.",
+      "guide": {
+        "audience": "Hardware developers running a saved Studio processor study.",
+        "first_task": "Configure the local MCP server and its CACTI image using the README.",
+        "outcome": "Read and write energy estimates for the scratch SRAM model.",
+        "scope": "Private local MCP server for the fixed 45 nm SRAM configuration.",
+        "start_file": "README.md",
+        "start_label": "Local CACTI server setup",
+        "related": [
+          "mcp-gem5",
+          "eda-docker-images"
+        ]
+      }
+    },
+    {
       "path": "hw-agent-scaffold",
       "family": "hw-agent",
       "kind": "scaffold",
@@ -977,6 +1045,8 @@
       "mcp-formal",
       "mcp-fpga",
       "mcp-spice",
+      "mcp-gem5",
+      "mcp-cacti",
       "hw-agent-scaffold",
       "gh-actions-for-hw",
       "kernel-forge",

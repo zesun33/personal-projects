@@ -3,18 +3,24 @@
 import argparse
 import json
 from pathlib import Path
-from catalog import ROOT, FAMILIES, load_catalog, project_label, project_url
+from catalog import ROOT, FAMILIES, load_catalog, project_label, project_url, public_projects
 
 FEATURED = ['agentic-asic', 'lif-spiking-core', 'cuda-gemm-optimization',
             'hw-agent-scaffold', 'kernel-forge', 'hw-agent-tooling']
 
 
 def document(data):
+    public = public_projects(data)
+    public_names = {project['path'] for project in public}
+    featured = [name for name in FEATURED if name in public_names]
     projects = []
-    for project in data['projects']:
+    for project in public:
         row = dict(project)
+        row['guide'] = {**project['guide'], 'related': [
+            name for name in project['guide']['related'] if name in public_names
+        ]}
         row['url'] = project_url(project)
-        row['featured'] = project['path'] in FEATURED
+        row['featured'] = project['path'] in featured
         row['status_label'] = project_label(project)
         row['start_url'] = ((project['github'] + '/blob/main/' if project['github'] else
                              data['catalog_repository'] + '/blob/main/' + project['path'] + '/')
@@ -24,7 +30,7 @@ def document(data):
         'catalog_url': data['catalog_repository'],
         'guide_url': data['catalog_repository'] + '/blob/main/PROJECT_GUIDE.md',
         'getting_started_url': data['catalog_repository'] + '/blob/main/GETTING_STARTED.md',
-        'featured': FEATURED,
+        'featured': featured,
         'groups': [{'id': key, 'title': title} for key, title in FAMILIES.items()],
         'projects': projects,
     }, indent=2, ensure_ascii=False) + '\n'
@@ -42,7 +48,8 @@ def main():
     repos = ['github_users:', '  - zesun33', '', 'repo_description_lines_max: 2', '',
              '# Exported from the personal-projects catalog; see DEVELOPMENT.md.',
              'github_repos:', '  - zesun33/personal-projects']
-    repos += ['  - zesun33/' + p['path'] for p in data['projects'] if p['github']]
+    projects = public_projects(data)
+    repos += ['  - zesun33/' + p['path'] for p in projects if p['github']]
     repos += ['  - zesun33/zesun33.github.io', '']
     outputs = {target: document(data), target.parent / 'repositories.yml': '\n'.join(repos)}
     for path, content in outputs.items():
@@ -55,7 +62,7 @@ def main():
         else:
             path.write_text(content)
     print('Website catalog consistent' if args.check else
-          'Exported ' + str(len(data['projects'])) + ' project entries to ' + str(target.parent))
+          'Exported ' + str(len(projects)) + ' project entries to ' + str(target.parent))
     return 0
 
 

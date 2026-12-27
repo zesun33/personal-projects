@@ -24,6 +24,11 @@ def load_catalog(root=ROOT):
             raise ValueError(f'{name}: unknown status')
         if project['github'] not in (None, f'https://github.com/zesun33/{name}'):
             raise ValueError(f'{name}: unexpected GitHub URL')
+        local_only = project.get('local_only', False)
+        if not isinstance(local_only, bool) or (
+            local_only and (project['github'] or project.get('npm_published') or project.get('visibility') != 'private')
+        ):
+            raise ValueError(f'{name}: local-only projects must be private without GitHub or npm publication')
         steps = project.get('verify_steps', [])
         if bool(steps) != (project['verification'] == 'available'):
             raise ValueError(f'{name}: verification availability mismatch')
@@ -48,6 +53,10 @@ def load_catalog(root=ROOT):
         if not set(project['guide']['related']) <= names:
             raise ValueError(project['path'] + ': unknown related project')
     return data
+
+
+def public_projects(data):
+    return [p for p in data['projects'] if not p.get('local_only')]
 
 
 def normalize_git_url(url):
@@ -124,8 +133,9 @@ def orientation(project, data, repository_readme=False):
                  '**What to expect:** ' + guide['outcome'], '',
                  '**Current scope:** ' + guide['scope'], '',
                  f"**Start here:** [{guide['start_label']}]({start})."]
-    if guide['related']:
-        links = [f'[{name}]({project_url(by_name[name])})' for name in guide['related']]
+    links = [f'[{name}]({project_url(by_name[name])})' for name in guide['related']
+             if not by_name[name].get('local_only')]
+    if links:
         lines += ['', '**Related projects:** ' + ', '.join(links) + '.']
     return '\n'.join(lines)
 
@@ -143,8 +153,9 @@ def project_guide(data):
              'Each entry describes a project, its engineering results or proposed design, and how to inspect it. See [GETTING_STARTED.md](GETTING_STARTED.md) for setup.', '',
              'Generated from `projects.json`; project README introductions use the same metadata.', '',
              '## Index', '']
-    lines += [f"- [{p['path']}](#{p['path']})" for p in data['projects']]
-    for p in data['projects']:
+    projects = public_projects(data)
+    lines += [f"- [{p['path']}](#{p['path']})" for p in projects]
+    for p in projects:
         lines += ['', '## ' + p['path'], '', orientation(p, data)]
     return '\n'.join(lines) + '\n'
 
@@ -154,12 +165,13 @@ def status_document(data):
              'Generated from `projects.json` by `python3 scripts/generate_catalog.py`.', '',
              'The table distinguishes available tools and results from projects in development and proposals. See [recorded results](IMPLEMENTATION.md) for the measurements and test conditions.', '',
              '| Family | Shipped | Active | Planned |', '|---|---:|---:|---:|']
+    projects = public_projects(data)
     for family, label in FAMILIES.items():
-        group = [p for p in data['projects'] if p['family'] == family]
+        group = [p for p in projects if p['family'] == family]
         counts = [sum(p['status'] == s for p in group) for s in ['shipped', 'active', 'planned']]
         lines.append('| ' + label + ' | ' + ' | '.join(map(str, counts)) + ' |')
     lines += ['', '| Project | Artifact | Verification entry point | Next milestone |', '|---|---|---|---|']
-    for p in data['projects']:
+    for p in projects:
         command = ' → '.join('`' + ' '.join(step) + '`' for step in p.get('verify_steps', []))
         link = p['github'] or p['path'] + '/README.md'
         lines.append(f"| [{p['path']}]({link}) | {project_label(p)} | {command or p['verification'].replace('_', ' ')} | {p['next_milestone']} |")
@@ -168,16 +180,17 @@ def status_document(data):
 
 def ignore_block(data):
     lines = ['# BEGIN GENERATED PROJECT CHECKOUTS']
-    lines += [f"/{p['path']}/" for p in data['projects'] if p['github']]
+    lines += [f"/{p['path']}/" for p in data['projects'] if p['github'] or p.get('local_only')]
     lines.append('# END GENERATED PROJECT CHECKOUTS')
     return '\n'.join(lines)
 
 
 def readme_block(data):
     lines = ['<!-- BEGIN GENERATED PROJECT CATALOG -->']
+    projects = public_projects(data)
     for family, label in FAMILIES.items():
         lines += ['', '## ' + label, '', '| Project | Engineering focus | Artifact | Distribution |', '|---|---|---|---|']
-        for p in data['projects']:
+        for p in projects:
             if p['family'] != family:
                 continue
             link = p['github'] or p['path'] + '/README.md'

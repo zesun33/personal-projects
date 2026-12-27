@@ -45,8 +45,11 @@ def check(root=ROOT, catalog_only=False, network=False):
     for project in projects:
         name = project['path']
         checkout = root / name
+        local_only = project.get('local_only')
         if not checkout.is_dir():
-            if not catalog_only:
+            if not catalog_only and local_only:
+                notes.append(f'{name}: private local checkout is absent')
+            elif not catalog_only:
                 errors.append(f'{name}: missing checkout; use scripts/sync_projects.py --clone-missing')
             continue
         if catalog_only:
@@ -54,17 +57,20 @@ def check(root=ROOT, catalog_only=False, network=False):
         try:
             if not (checkout / 'README.md').is_file():
                 raise ValueError('missing README.md')
-            if project['github']:
+            if project['github'] or local_only:
                 if not (checkout / '.git').exists():
                     raise ValueError('expected an independent Git repository')
+                if run(['git', 'check-ignore', name], root) != name:
+                    raise ValueError('child checkout is not ignored by parent')
+            if local_only:
+                if Path(run(['git', 'rev-parse', '--show-toplevel'], checkout)) != checkout.resolve():
+                    raise ValueError('expected an independent Git repository')
+            elif project['github']:
                 origin = run(['git', 'remote', 'get-url', 'origin'], checkout)
                 if normalize_git_url(origin) != project['github']:
                     raise ValueError(f'origin {origin} != {project["github"]}')
                 if run(['git', 'branch', '--show-current'], checkout) != 'main':
                     raise ValueError('current branch is not main')
-                ignored = run(['git', 'check-ignore', name], root)
-                if ignored != name:
-                    raise ValueError('child checkout is not ignored by parent')
                 if run(['git', 'status', '--porcelain'], checkout):
                     notes.append(f'{name}: uncommitted changes (not yet on GitHub)')
                 if network:
@@ -89,7 +95,7 @@ def check(root=ROOT, catalog_only=False, network=False):
                 raise ValueError('npm package name does not match catalog')
             repository = package.get('repository', {})
             url = repository.get('url', '') if isinstance(repository, dict) else repository
-            if normalize_git_url(url) != project['github']:
+            if project['github'] and normalize_git_url(url) != project['github']:
                 raise ValueError('package repository URL does not match GitHub')
             if not project['npm_published'] and not package.get('private'):
                 raise ValueError('source-only package must be marked private')
@@ -110,9 +116,9 @@ def check(root=ROOT, catalog_only=False, network=False):
     scaffold = root / 'hw-agent-scaffold/template/.cursor/mcp.json'
     if not catalog_only and scaffold.exists():
         servers = json.loads(scaffold.read_text())['mcpServers']
-        expected = {p['npm_package'] for p in projects if p['kind'] == 'mcp'}
+        expected = {p['npm_package'] for p in projects if p['kind'] == 'mcp' and p.get('npm_published')}
         pins = {p['npm_package']: json.loads((root / p['path'] / 'package.json').read_text())['version']
-                for p in projects if p['kind'] == 'mcp' and (root / p['path'] / 'package.json').exists()}
+                for p in projects if p.get('npm_package') in expected and (root / p['path'] / 'package.json').exists()}
         actual = {cfg['args'][1].rpartition('@')[0] for cfg in servers.values()}
         for name, config in servers.items():
             package, _, version = config['args'][1].rpartition('@')

@@ -74,6 +74,40 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid'):
             load_catalog(self.root)
 
+    def test_private_mcp_checkouts_are_in_workspaces_and_skip_sync(self):
+        data = load_catalog(self.root)
+        files = outputs(self.root)
+        for name in ('mcp-gem5', 'mcp-cacti'):
+            project = next(p for p in data['projects'] if p['path'] == name)
+            self.assertEqual(project['status'], 'active')
+            self.assertTrue(project['local_only'])
+            self.assertIsNone(project['github'])
+            self.assertFalse(project['npm_published'])
+            self.assertIn(f'/{name}/', files['.gitignore'])
+            for profile in ('hardware-agent', 'personal-projects'):
+                folders = json.loads(files[profile + '.code-workspace'])['folders']
+                self.assertIn({'name': name, 'path': name}, folders)
+            self.assertEqual(sync(project, self.root, pull=True, clone_missing=True), 'LOCAL ONLY (sync skipped)')
+            self.assertFalse((self.root / name).exists())
+            for page in ('README.md', 'PROJECT_GUIDE.md', 'STATUS.md'):
+                self.assertNotIn(name, files[page])
+
+    def test_local_checkout_requires_its_own_git_when_present(self):
+        name = 'mcp-gem5'
+        errors, notes = check(self.root)
+        self.assertFalse(any(e.startswith(name) for e in errors))
+        self.assertIn(f'{name}: private local checkout is absent', notes)
+        git('init', '--initial-branch=main', cwd=self.root)
+        checkout = self.root / name
+        checkout.mkdir()
+        (checkout / 'README.md').write_text('# Fixture\n')
+        (checkout / 'package.json').write_text(json.dumps({'name': '@zesun33/mcp-gem5', 'private': True}))
+        errors, _ = check(self.root)
+        self.assertIn(f'{name}: expected an independent Git repository', errors)
+        git('init', '--initial-branch=main', cwd=checkout)
+        errors, _ = check(self.root, network=True)
+        self.assertFalse(any(e.startswith(name) for e in errors))
+
 
     def test_verification_runner_reports_failure_and_uncovered_projects(self):
         scripts = self.root / 'scripts'

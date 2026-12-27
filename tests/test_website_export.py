@@ -15,9 +15,15 @@ from export_website import document
 class WebsiteExportTests(unittest.TestCase):
     def test_export_covers_catalog_and_preserves_scope(self):
         catalog = load_catalog()
-        result = json.loads(document(catalog))
-        self.assertEqual(len(result['projects']), len(catalog['projects']))
-        for source, exported in zip(catalog['projects'], result['projects']):
+        private = [p['path'] for p in catalog['projects'] if p.get('local_only')]
+        catalog['projects'][0]['guide']['related'].extend(private)
+        exported_text = document(catalog)
+        for name in private:
+            self.assertNotIn(name, exported_text)
+        result = json.loads(exported_text)
+        public = [p for p in catalog['projects'] if not p.get('local_only')]
+        self.assertEqual(len(result['projects']), len(public))
+        for source, exported in zip(public, result['projects']):
             self.assertEqual(exported['guide']['scope'], source['guide']['scope'])
             self.assertTrue(exported['start_url'].startswith('https://github.com/'))
         self.assertEqual(result["featured"][:3],["agentic-asic","lif-spiking-core","cuda-gemm-optimization"])

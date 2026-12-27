@@ -33,7 +33,8 @@ def main():
                     if result.returncode:
                         raise ValueError(result.stderr)
                     servers = json.loads((Path(target) / '.cursor/mcp.json').read_text())['mcpServers']
-                    expected = {x['npm_package'] for x in load_catalog()['projects'] if x['kind'] == 'mcp'}
+                    expected = {x['npm_package'] for x in load_catalog()['projects']
+                                if x['kind'] == 'mcp' and x.get('npm_published')}
                     if {x['args'][1] for x in servers.values()} != expected or len(servers) != len(expected):
                         raise ValueError('published scaffold MCP list differs from catalog')
                     print(spec + ': PASS (npx + generated MCP config)')

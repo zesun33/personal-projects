@@ -69,6 +69,11 @@ def main():
                 f"{name}: " + " -> ".join(shlex.join(step) for step in steps) + suffix
             )
             continue
+        if p.get("local_only") and not (ROOT / name).exists():
+            verdict = "FAIL" if name in args.require or args.project else "SKIPPED"
+            print(f"{name}: {verdict} (optional local checkout absent)")
+            results[name] = verdict
+            continue
         if p.get("requires_gpu") and not args.include_gpu:
             print(f"{name}: SKIPPED (GPU smoke is opt-in)")
             results[name] = "SKIPPED"

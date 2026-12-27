@@ -47,7 +47,7 @@ See [`UPGRADES.md`](UPGRADES.md) for portable GPU selection, measured GEMM compa
 
 See [`NPM_RELEASES.md`](NPM_RELEASES.md) for batch trusted-publisher setup and separate release workflows for the ten published npm packages.
 
-Each project keeps a separate GitHub repository and Git history. After pulling the parent on another machine, clone/pull the child repositories separately:
+Child repositories keep separate Git histories. After pulling the parent on another machine, synchronize child repositories with a cataloged GitHub remote:
 
 ```bash
 git pull --ff-only
@@ -55,7 +55,7 @@ python3 scripts/sync_projects.py --clone-missing --pull --dry-run
 python3 scripts/sync_projects.py --clone-missing --pull
 ```
 
-The sync helper leaves dirty or divergent repositories untouched. Local notes, caches, container images and installed packages are not transferred by the catalog pull.
+The sync helper leaves dirty or divergent repositories untouched. Local notes, caches, container images and installed packages stay on their current machine. Private local checkouts appear in the workspace profiles and are maintained separately. See [SYNC.md](SYNC.md) for how the helper reports them.
 
 | Workspace | Focus |
 |---|---|

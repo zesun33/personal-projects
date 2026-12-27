@@ -1,6 +1,6 @@
 # Using this portfolio on another machine
 
-`personal-projects` tracks the catalog, focused workspace files, status, and scripts. Its 28 child repositories keep separate Git histories. Pulling the parent updates organization files; child code is updated separately.
+`personal-projects` tracks the catalog, focused workspace files, status, and scripts. Child repositories keep separate Git histories. Pulling the parent updates organization files. Each child has its own checkout.
 
 ## Existing checkout
 
@@ -30,6 +30,8 @@ python3 scripts/check_catalog.py
 ```
 
 All checkout/workspace paths are relative. You can place this directory anywhere. The catalog scripts need Python 3.9+ and Git. The [development setup](GETTING_STARTED.md#choose-a-development-environment) recommends Python 3.12 and Node.js 22 and lists each package's minimum versions.
+
+Create `local_only` checkouts on the machines that use them. Sync reports these projects as `LOCAL ONLY (sync skipped)`. Catalog checks validate the Git checkout and private package metadata when the checkout is present.
 
 ## Working on one area
 

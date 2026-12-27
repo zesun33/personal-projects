@@ -1,8 +1,6 @@
 # Personal Projects — meta repo
 #
-# Each project ships as its own repo on github.com/zesun33.
-# Locally they live as sub-directories here but keep their own git
-# history, so the parent must ignore them.
+# Child projects keep separate Git histories. The parent ignores their checkouts.
 #
 # Edit projects.json and regenerate the marked checkout section below.
 
@@ -21,6 +19,8 @@
 /mcp-formal/
 /mcp-fpga/
 /mcp-spice/
+/mcp-gem5/
+/mcp-cacti/
 /hw-agent-scaffold/
 /gh-actions-for-hw/
 /kernel-forge/

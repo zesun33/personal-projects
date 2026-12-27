@@ -61,6 +61,14 @@
       "path": "mcp-spice"
     },
     {
+      "name": "mcp-gem5",
+      "path": "mcp-gem5"
+    },
+    {
+      "name": "mcp-cacti",
+      "path": "mcp-cacti"
+    },
+    {
       "name": "hw-agent-scaffold",
       "path": "hw-agent-scaffold"
     },
@@ -164,6 +172,8 @@
       "mcp-formal": true,
       "mcp-fpga": true,
       "mcp-spice": true,
+      "mcp-gem5": true,
+      "mcp-cacti": true,
       "hw-agent-scaffold": true,
       "gh-actions-for-hw": true,
       "kernel-forge": true,

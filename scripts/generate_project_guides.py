@@ -2,7 +2,7 @@
 """Refresh the marked orientation sections in checked-out project READMEs."""
 import argparse
 import sys
-from catalog import ROOT, GUIDE_START, GUIDE_END, load_catalog, readme_orientation, replace_block
+from catalog import ROOT, GUIDE_START, GUIDE_END, load_catalog, public_projects, readme_orientation, replace_block
 
 
 def update_readme(text, block):
@@ -20,11 +20,12 @@ def main():
     parser.add_argument('--project', action='append', help='limit updates to catalog project paths')
     args = parser.parse_args()
     data = load_catalog()
-    names = {p['path'] for p in data['projects']}
+    projects = public_projects(data)
+    names = {p['path'] for p in projects}
     if args.project and not set(args.project) <= names:
         parser.error('unknown project')
     stale = []
-    for p in data['projects']:
+    for p in projects:
         if args.project and p['path'] not in args.project:
             continue
         path = ROOT / p['path'] / 'README.md'

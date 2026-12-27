@@ -92,6 +92,8 @@
       "mcp-formal": true,
       "mcp-fpga": true,
       "mcp-spice": true,
+      "mcp-gem5": true,
+      "mcp-cacti": true,
       "hw-agent-scaffold": true,
       "gh-actions-for-hw": true,
       "kernel-forge": true,
